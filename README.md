@@ -54,9 +54,7 @@ The API runs on port 8080 by default. Check `http://localhost:8080/api/health`.
 
 PostgreSQL connection settings are supplied through environment variables:
 
-- `SPRING_DATASOURCE_URL`
-- `SPRING_DATASOURCE_USERNAME`
-- `SPRING_DATASOURCE_PASSWORD`
+- `SUPABASE_DB_URL` — the Supabase Session Pooler JDBC URL. Keep the username and password inside this secret URL; never commit it.
 
 Set `CORS_ALLOWED_ORIGINS` to a comma-separated list of frontend origins when deploying. The local default is `http://localhost:5173`.
 
@@ -66,7 +64,7 @@ Never commit credentials or secrets.
 
 - Frontend: Render Static Site, root directory `frontend`, build command `npm install && npm run build`, publish directory `dist`.
 - Backend: Render Web Service, Docker runtime, Dockerfile path `./backend/Dockerfile`, Docker context `.`. The container uses Java 21 and listens on Render's supplied `PORT`.
-- Configure PostgreSQL and CORS environment variables in Render.
+- Configure `SUPABASE_DB_URL` and `CORS_ALLOWED_ORIGINS` in the backend Render service after the Supabase connection is completed. Until then, the API service runs with database auto-configuration disabled so its health endpoint can be deployed independently.
 - Configure a rewrite from all frontend paths to `/index.html` so direct visits to `/anime-worlds`, `/shadow-hunt`, `/settings`, `/how-to`, and `/minecraft` load the React application.
 
 ## Important current limitations
