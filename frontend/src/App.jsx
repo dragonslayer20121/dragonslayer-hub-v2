@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const THEMES = [
   { id: "shadow", label: "SHADOW MONARCH", accent: "Violet" },
@@ -37,6 +37,8 @@ export default function App() {
   const [target, setTarget] = useState(false);
   const [roundScore, setRoundScore] = useState(0);
   const [huntMessage, setHuntMessage] = useState("Start a hunt to test your reflexes.");
+  const [apiStatus, setApiStatus] = useState("checking");
+  const huntTimer = useRef(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -56,16 +58,47 @@ export default function App() {
     }
   }, [xp, best]);
 
+  useEffect(() => {
+    let active = true;
+    const apiBase = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+    async function checkApi() {
+      try {
+        const response = await fetch(apiBase + "/api/health", { signal: AbortSignal.timeout(4000) });
+        if (!response.ok) throw new Error("API unavailable");
+        if (active) setApiStatus("online");
+      } catch {
+        if (active) setApiStatus("offline");
+      }
+    }
+    checkApi();
+    const interval = window.setInterval(checkApi, 30000);
+    return () => { active = false; window.clearInterval(interval); };
+  }, []);
+
+  useEffect(() => () => {
+    if (huntTimer.current) window.clearTimeout(huntTimer.current);
+  }, []);
+
   function startHunt() {
+    if (huntTimer.current) window.clearTimeout(huntTimer.current);
     setHuntState("hunting");
     setTarget(false);
     setRoundScore(0);
     setHuntMessage("The shadows are moving. Find the target!");
-    window.setTimeout(() => setTarget(true), 900 + Math.random() * 1500);
+    huntTimer.current = window.setTimeout(() => {
+      setTarget(true);
+      setHuntMessage("NOW! Tap the target before it disappears.");
+      huntTimer.current = window.setTimeout(() => {
+        setTarget(false);
+        setHuntState("missed");
+        setHuntMessage("The target escaped. Try again!");
+      }, 3000);
+    }, 900 + Math.random() * 1500);
   }
 
   function hitTarget() {
     if (!target || huntState !== "hunting") return;
+    if (huntTimer.current) window.clearTimeout(huntTimer.current);
     const earned = 25;
     const nextXp = xp + earned;
     setXp(nextXp);
@@ -101,7 +134,7 @@ export default function App() {
           <a href="#hunt">SHADOW HUNT</a>
           <a href="#links">LINKS</a>
         </nav>
-        <span className="status"><i /> SYSTEM ONLINE</span>
+        <span className={"status api-status " + apiStatus}><i /> {apiStatus === "online" ? "API CONNECTED" : apiStatus === "checking" ? "CHECKING API" : "LOCAL MODE"}</span>
       </header>
 
       <section className="hero" id="home">
@@ -168,7 +201,7 @@ export default function App() {
             <p>{huntMessage}</p>
             <div className="hunt-result"><span>ROUND XP</span><strong>+{roundScore}</strong></div>
             <button className="button button-primary" onClick={startHunt} disabled={huntState === "hunting"}>
-              {huntState === "hunting" ? "HUNT IN PROGRESS..." : huntState === "done" ? "HUNT AGAIN ↻" : "START HUNT ↗"}
+              {huntState === "hunting" ? "HUNT IN PROGRESS..." : huntState === "done" || huntState === "missed" ? "HUNT AGAIN ↻" : "START HUNT ↗"}
             </button>
           </div>
           <button
