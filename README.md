@@ -1,6 +1,6 @@
-# DRAGONSLAYER // HUB 2.0
+# ASTRAVOID 2.0
 
-A native TypeScript + React rebuild of the original DragonslayerThe1st hub, with a Java 21 / Spring Boot API foundation.
+ASTRAVOID is a TypeScript + React multiverse hub with a Java 21 / Spring Boot API foundation.
 
 ## Frontend architecture
 
@@ -19,7 +19,7 @@ A native TypeScript + React rebuild of the original DragonslayerThe1st hub, with
 - How to Use — guide to the hub's main features.
 - Minecraft — vanilla survival, building, exploration, redstone, and progression roadmap.
 
-The old `music.js` behavior has been rewritten as the React hook `frontend/src/useAmbientMusic.ts`, including volume preference and playback-position persistence. The original repository does not currently contain `dragonslayer-dark-ambient.mp3`; add that file to `frontend/public/assets/` to enable the soundtrack.
+The previous `music.js` behavior has been rewritten as the React hook `frontend/src/useAmbientMusic.ts`, including volume preference and playback-position persistence. The original repository does not currently contain `dragonslayer-dark-ambient.mp3`; add that file to `frontend/public/assets/` to enable the soundtrack.
 
 ## Run the frontend
 
