@@ -15,7 +15,7 @@ public class HealthController {
     public Map<String, Object> health() {
         return Map.of(
             "status", "online",
-            "service", "dragonslayer-hub-api",
+            "service", "astravoid-api",
             "timestamp", Instant.now().toString()
         );
     }
