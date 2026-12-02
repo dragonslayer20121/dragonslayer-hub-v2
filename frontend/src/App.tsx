@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { profiles, rankTiers, themes, type Theme } from "./data";
+import { useAmbientMusic } from "./useAmbientMusic";
 
 type Route = "home" | "worlds" | "hunt" | "settings" | "guide" | "minecraft";
 type Settings = { quality: "low" | "balanced" | "high"; embers: boolean; mist: boolean; scanlines: boolean; reducedMotion: boolean };
@@ -11,13 +12,8 @@ function routeFromPath():Route { const p=location.pathname.toLowerCase(); if(p.i
 function Brand({onClick}:{onClick:()=>void}) { return <button className="brand" onClick={onClick}>DRAGON<span>SLAYER</span> // HUB</button>; }
 
 function MusicControl() {
-  const [on,setOn]=useState(()=>localStorage.getItem(K.music)==="on");
-  const [volume,setVolume]=useState(()=>Number(localStorage.getItem(K.volume)||35));
-  const audio=useRef<HTMLAudioElement|null>(null);
-  useEffect(()=>{const a=new Audio("/assets/dragonslayer-dark-ambient.mp3");a.loop=true;a.preload="none";a.volume=volume/100;audio.current=a;if(on)a.play().catch(()=>setOn(false));return()=>{a.pause();audio.current=null;};},[]);
-  useEffect(()=>{if(audio.current)audio.current.volume=volume/100;localStorage.setItem(K.volume,String(volume));},[volume]);
-  async function toggle(){const a=audio.current;if(!a)return;if(on){a.pause();setOn(false);localStorage.setItem(K.music,"off");}else{try{await a.play();setOn(true);localStorage.setItem(K.music,"on");}catch{alert("The ambient track is not in the repository yet. Add dragonslayer-dark-ambient.mp3 to frontend/public/assets.");}}}
-  return <div className="music-control"><button className="utility-button" onClick={toggle}>{on?"♫ MUSIC: ON":"♫ MUSIC: OFF"}</button><label>VOL <input type="range" min="0" max="100" value={volume} onChange={e=>setVolume(Number(e.target.value))}/></label></div>;
+  const music = useAmbientMusic();
+  return <div className="music-control"><button className="utility-button" onClick={music.toggle}>{music.enabled?"♫ MUSIC: ON":"♫ MUSIC: OFF"}</button><label>VOL <input type="range" min="0" max="100" value={music.volume} onChange={e=>music.setVolume(Number(e.target.value))}/></label>{music.missing&&<small className="music-missing">TRACK FILE MISSING</small>}</div>;
 }
 function Header({route,navigate,portal}:{route:Route;navigate:(r:Route)=>void;portal:()=>void}) {
  const links:[Route,string][]=[["home","MAIN HUB"],["worlds","WORLDS"],["hunt","SHADOW HUNT"],["minecraft","MINECRAFT"],["guide","HOW TO USE"],["settings","SETTINGS"]];
