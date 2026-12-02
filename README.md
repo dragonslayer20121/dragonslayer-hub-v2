@@ -51,7 +51,7 @@ No database credentials or other secrets belong in source control.
 ## Deployment notes
 
 - Deploy the frontend as a Render Static Site with root directory `frontend`, build command `npm install && npm run build`, and publish directory `dist`.
-- Deploy the backend as a Render Web Service using Java 21 (or a Docker-based Java build), with the service listening on the supplied `PORT`.
+- Deploy the backend as a Render Web Service with runtime `docker`, Dockerfile path `./backend/Dockerfile`, and Docker context `.`. The container uses Java 21 and listens on Render's supplied `PORT`.
 - Configure the backend's PostgreSQL and CORS environment variables in Render.
 
 Local browser XP is a prototype only. It is not trusted for a global leaderboard.
