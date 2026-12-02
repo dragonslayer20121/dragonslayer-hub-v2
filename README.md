@@ -1,11 +1,11 @@
 # DRAGONSLAYER // HUB 2.0
 
-A personal, multi-theme hub built with React + Vite, with a Spring Boot API planned for accounts and a global leaderboard.
+A personal, multi-theme hub built with React + Vite and a Java Spring Boot REST API.
 
 ## Project structure
 
 - `frontend/` — React + Vite application
-- `backend/` — Java + Spring Boot REST API
+- `backend/` — Java 21 + Spring Boot REST API
 
 ## Run the frontend
 
@@ -15,6 +15,19 @@ npm install
 npm run dev
 ```
 
+The frontend runs at `http://localhost:5173` by default.
+
+## Run the backend
+
+Requires Java 21 and Maven.
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+The API runs on port 8080 by default. Check `http://localhost:8080/api/health`.
+
 ## Current frontend features
 
 - Four switchable visual realms: Shadow Monarch, Kurama, Anti-Magic, and Soul Reaper
@@ -23,9 +36,25 @@ npm run dev
 - Shadow Hunt reaction mini-game
 - Local XP and best-round progress saved in the browser
 
-## Backend
+## Backend configuration
 
-The Spring Boot service exposes `GET /api/health`. PostgreSQL connection settings are supplied through environment variables; no database credentials belong in source control.
+The API exposes `GET /api/health`. PostgreSQL connection settings are supplied through environment variables:
+
+- `SPRING_DATASOURCE_URL`
+- `SPRING_DATASOURCE_USERNAME`
+- `SPRING_DATASOURCE_PASSWORD`
+
+Set `CORS_ALLOWED_ORIGINS` to a comma-separated list of frontend origins when deploying. The local default is `http://localhost:5173`.
+
+No database credentials or other secrets belong in source control.
+
+## Deployment notes
+
+- Deploy the frontend as a Render Static Site with root directory `frontend`, build command `npm install && npm run build`, and publish directory `dist`.
+- Deploy the backend as a Render Web Service using Java 21 (or a Docker-based Java build), with the service listening on the supplied `PORT`.
+- Configure the backend's PostgreSQL and CORS environment variables in Render.
+
+Local browser XP is a prototype only. It is not trusted for a global leaderboard.
 
 ## Roadmap
 
@@ -33,5 +62,3 @@ The Spring Boot service exposes `GET /api/health`. PostgreSQL connection setting
 - Secure player accounts
 - Server-validated XP and global leaderboard
 - Render deployment for frontend, backend, and database
-
-Local browser XP is a prototype only. It is not trusted for a global leaderboard.
