@@ -36,6 +36,11 @@ button { color: inherit; }
 .nav-links a { color: #aaa8b5; transition: color .2s; }
 .nav-links a:hover, .footer a:hover { color: var(--accent-strong); }
 .status { color: #aaa8b5; }
+
+.api-status.checking i { background: #e5b85c; box-shadow: 0 0 12px #e5b85c; }
+.api-status.offline i { background: #e58a70; box-shadow: 0 0 12px #e58a70; }
+.api-status.online i { background: #71d9a0; box-shadow: 0 0 12px #71d9a0; }
+
 .status i, .eyebrow span { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #71d9a0; box-shadow: 0 0 12px #71d9a0; }
 .hero { min-height: 590px; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 7%; position: relative; padding: 70px 0 95px; }
 .hero-copy { position: relative; z-index: 1; }
