@@ -27,3 +27,19 @@
 .achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.achievement-tile{display:grid;gap:7px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#100c12}.achievement-tile>span{color:#766b75;font-size:18px}.achievement-tile b{font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.08em}.achievement-tile small{color:#8e808a;font-size:10px}.achievement-tile em{font:9px "DM Mono",monospace;color:#776b74;font-style:normal}.achievement-tile.unlocked{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 9%,#100c12)}.achievement-tile.unlocked>span,.achievement-tile.unlocked em{color:var(--accent)}
 .music-missing{color:#d78b9a;font:8px "DM Mono",monospace}
 @media(max-width:720px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Shadow Hunt arena and target polish */
+.hunt-arena{min-height:340px;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 58%),linear-gradient(135deg,#0d0911,#08070b 70%);cursor:crosshair}
+.hunt-arena:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse at center,#000 12%,transparent 82%)}
+.hunt-arena:after{content:"";position:absolute;inset:12px;z-index:0;pointer-events:none;border:1px solid #ffffff0b;border-radius:8px}
+.hunt-arena>p{z-index:2;top:14px;left:12px;right:12px;margin:0;color:#d4c2ce;font:10px "DM Mono",monospace;letter-spacing:.06em;text-shadow:0 2px 8px #000}
+.arena-mark{position:relative;z-index:1;color:color-mix(in srgb,var(--accent) 42%,#ffffff);font-size:62px;text-shadow:0 0 26px color-mix(in srgb,var(--accent) 50%,transparent);opacity:.65}
+.shadow-orb{position:absolute;z-index:3;display:grid;place-items:center;width:72px;height:72px;padding:0;border:1px solid #ffe4eb;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 28%,#fff 0 3%,#ffc2d1 8%,#ff557d 22%,var(--accent) 43%,#600b27 66%,#17050d 78%);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 12%,transparent),0 0 18px #ff638b,0 0 42px color-mix(in srgb,var(--accent) 85%,transparent),inset 0 0 13px #fff8;animation:orb-pulse .72s ease-in-out infinite alternate;transition:filter .12s}
+.shadow-orb:before{content:"";position:absolute;inset:-11px;border:1px solid color-mix(in srgb,var(--accent) 75%,#fff);border-radius:50%;opacity:.8;animation:orb-ring 1.4s ease-out infinite}
+.shadow-orb:after{content:"";position:absolute;width:13px;height:13px;border:2px solid #fff;border-radius:3px;transform:rotate(45deg);box-shadow:0 0 13px #fff}
+.shadow-orb span{position:absolute;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 12px 4px #fff}
+.shadow-orb:hover{filter:brightness(1.3) saturate(1.15)}
+.shadow-orb:active{filter:brightness(1.6);transform:translate(-50%,-50%) scale(.9)}
+@keyframes orb-pulse{from{transform:translate(-50%,-50%) scale(.94);filter:brightness(.95)}to{transform:translate(-50%,-50%) scale(1.08);filter:brightness(1.25)}}
+@keyframes orb-ring{0%{transform:scale(.78);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+@media(max-width:480px){.hunt-arena{min-height:310px}.shadow-orb{width:64px;height:64px}}
