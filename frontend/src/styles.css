@@ -69,3 +69,11 @@
 @keyframes cps-glow{from{box-shadow:inset 0 0 22px color-mix(in srgb,var(--accent) 10%,transparent)}to{box-shadow:inset 0 0 65px color-mix(in srgb,var(--accent) 22%,transparent)}}
 @media(max-width:480px){.cps-click-zone{min-height:220px}.cps-readouts{gap:6px}.cps-readouts div{padding:10px 4px}}
 @media(prefers-reduced-motion:reduce){.cps-click-zone.active{animation:none}}
+
+/* CPS leaderboard additions */
+.cps-player-label{display:grid;gap:7px;min-width:min(100%,220px);color:#a995a1;font:9px "DM Mono",monospace;letter-spacing:.1em}
+.cps-player-label input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#09070c;color:#fff;font:12px inherit;letter-spacing:normal}
+.cps-player-label input:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.cps-leader-row>span{display:grid;gap:4px}
+.cps-leader-row>span small{color:#887985;font-size:9px}
+@media(max-width:480px){.cps-player-label{width:100%}.cps-toolbar{align-items:flex-start}}
