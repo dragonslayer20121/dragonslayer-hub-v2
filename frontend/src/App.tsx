@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { profiles, rankTiers, themes, type Theme } from "./data";
 import { useAmbientMusic } from "./useAmbientMusic";
+import CPSLeaderboardPage from "./CPSLeaderboardPage";
 
 type Route = "home" | "worlds" | "hunt" | "cps" | "settings" | "guide" | "minecraft";
 type Settings = { quality: "low" | "balanced" | "high"; embers: boolean; mist: boolean; scanlines: boolean; reducedMotion: boolean };
@@ -56,7 +57,7 @@ function HuntPage({addXP}:{addXP:(n:number)=>void}){
 }
 
 
-function CPSTestPage(){
+function LegacyCPSTestPage(){
  const [duration,setDuration]=useState(10);const [timeLeft,setTimeLeft]=useState(10);const [clicks,setClicks]=useState(0);const [active,setActive]=useState(false);const [best,setBest]=useState(()=>Number(localStorage.getItem("astravoidCpsBest")||0));const [finished,setFinished]=useState(false);const endAt=useRef(0);const clicksRef=useRef(0);
  useEffect(()=>{if(!active)return;const id=window.setInterval(()=>{const remaining=Math.max(0,(endAt.current-Date.now())/1000);setTimeLeft(remaining);if(remaining<=0){window.clearInterval(id);setActive(false);setFinished(true);const finalCps=clicksRef.current/duration;setBest(old=>{const next=Math.max(old,finalCps);localStorage.setItem("astravoidCpsBest",String(next));return next;});}},50);return()=>window.clearInterval(id);},[active,duration]);
  const start=()=>{clicksRef.current=0;setClicks(0);setTimeLeft(duration);setFinished(false);endAt.current=Date.now()+duration*1000;setActive(true);};
@@ -78,5 +79,5 @@ export default function App(){const [route,setRoute]=useState<Route>(routeFromPa
  useEffect(()=>{document.documentElement.dataset.theme=theme.id;document.documentElement.style.setProperty("--accent",theme.accent);},[theme]);
  useEffect(()=>{document.documentElement.dataset.quality=settings.quality;document.documentElement.dataset.embers=String(settings.embers);document.documentElement.dataset.mist=String(settings.mist);document.documentElement.dataset.scanlines=String(settings.scanlines);document.documentElement.dataset.reducedMotion=String(settings.reducedMotion);localStorage.setItem(K.settings,JSON.stringify(settings));},[settings]);
  const addXP=(n:number)=>setXp(v=>{const next=v+n;localStorage.setItem(K.xp,String(next));return next;});
- return <div className="app-shell"><Header route={route} navigate={navigate} portal={()=>setPortal(true)}/>{route==="home"&&<HomePage theme={theme} setTheme={setTheme} navigate={navigate} xp={xp} portal={()=>setPortal(true)}/ >}{route==="worlds"&&<WorldsPage setTheme={setTheme} navigate={navigate}/ >}{route==="hunt"&&<HuntPage addXP={addXP}/ >}{route==="cps"&&<CPSTestPage/>}{route==="settings"&&<SettingsPage settings={settings} setSettings={setSettingsState}/ >}{route==="guide"&&<GuidePage navigate={navigate}/ >}{route==="minecraft"&&<MinecraftPage navigate={navigate}/ >}{portal&&<div className="modal-backdrop" onClick={()=>setPortal(false)}><section className="modal-card portal-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setPortal(false)}>×</button><span className="eyebrow">CHARACTER PORTAL</span><h2>CHOOSE YOUR AWAKENING</h2><div className="portal-grid">{themes.map(t=><button key={t.id} style={{"--world-accent":t.accent} as CSSProperties} onClick={()=>{setTheme(t);setPortal(false);}}>{t.symbol} {t.title}</button>)}</div></section></div>}</div>;
+ return <div className="app-shell"><Header route={route} navigate={navigate} portal={()=>setPortal(true)}/>{route==="home"&&<HomePage theme={theme} setTheme={setTheme} navigate={navigate} xp={xp} portal={()=>setPortal(true)}/ >}{route==="worlds"&&<WorldsPage setTheme={setTheme} navigate={navigate}/ >}{route==="hunt"&&<HuntPage addXP={addXP}/ >}{route==="cps"&&<CPSLeaderboardPage/>}{route==="settings"&&<SettingsPage settings={settings} setSettings={setSettingsState}/ >}{route==="guide"&&<GuidePage navigate={navigate}/ >}{route==="minecraft"&&<MinecraftPage navigate={navigate}/ >}{portal&&<div className="modal-backdrop" onClick={()=>setPortal(false)}><section className="modal-card portal-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setPortal(false)}>×</button><span className="eyebrow">CHARACTER PORTAL</span><h2>CHOOSE YOUR AWAKENING</h2><div className="portal-grid">{themes.map(t=><button key={t.id} style={{"--world-accent":t.accent} as CSSProperties} onClick={()=>{setTheme(t);setPortal(false);}}>{t.symbol} {t.title}</button>)}</div></section></div>}</div>;
 }
