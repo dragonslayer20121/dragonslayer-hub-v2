@@ -10,7 +10,7 @@ const K = { theme:"identityHubTheme", xp:"shadowMonarchTotalXP", settings:"shado
 const defaults: Settings = { quality:"balanced", embers:true, mist:true, scanlines:true, reducedMotion:false };
 function read<T>(key:string,fallback:T):T { try { const v=localStorage.getItem(key); return v?JSON.parse(v) as T:fallback; } catch { return fallback; } }
 function routeFromPath():Route { const p=location.pathname.toLowerCase(); if(p.includes("anime-worlds")||p==="/worlds")return "worlds"; if(p.includes("shadow-hunt")||p==="/hunt")return "hunt"; if(p.includes("cps-test")||p==="/cps")return "cps"; if(p.includes("settings"))return "settings"; if(p.includes("how-to")||p==="/guide")return "guide"; if(p.includes("minecraft"))return "minecraft"; return "home"; }
-function Brand({onClick}:{onClick:()=>void}) { return <button className="brand" onClick={onClick}>ASTRA<span>VOID</span></button>; }
+function Brand({onClick}:{onClick:()=>void}) { return <button className="brand" onClick={onClick}><img className="brand-icon" src="/favicon.svg" alt="" aria-hidden="true"/> <span className="brand-word">ASTRA<span>VOID</span></span></button>; }
 
 function MusicControl() {
   const music = useAmbientMusic();
