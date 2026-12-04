@@ -1,0 +1,154 @@
+/* ASTRAVOID — finishing pass: calmer hierarchy, sharper surfaces, responsive rhythm */
+:root{
+  --av-surface:rgba(13,16,25,.76);
+  --av-surface-soft:rgba(255,255,255,.035);
+  --av-border:rgba(226,235,255,.12);
+  --av-muted:#9da8bc;
+  --av-radius:22px;
+}
+html{scroll-padding-top:100px}
+body{background-color:#06070c}
+.app-shell{overflow-x:clip}
+.topbar{
+  width:min(1600px,calc(100% - 40px));
+  min-height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:9px 13px;
+  border-radius:18px;
+  background:rgba(8,10,17,.82);
+  border-color:rgba(255,255,255,.13);
+  box-shadow:0 14px 48px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.12);
+}
+.topbar-brand{flex:0 0 auto}
+.floating-dock{min-width:0;max-width:100%;justify-content:flex-end;gap:3px;padding:4px}
+.floating-dock .nav-link{min-height:36px;padding:0 clamp(8px,.85vw,13px);font-size:9px;letter-spacing:.045em}
+.floating-dock .nav-link span:last-child{white-space:nowrap}
+.dock-indicator{width:4px;height:4px}
+.brand-word{font-size:18px;letter-spacing:.13em}
+.brand-status{font-size:7px}
+.home-layout{grid-template-columns:208px minmax(0,1fr);gap:0}
+.side-panel{
+  top:91px;height:calc(100svh - 112px);min-height:430px;
+  margin:14px 0 20px 14px;padding:17px 12px;
+  border-radius:18px;background:rgba(10,12,20,.78);
+  border-color:rgba(255,255,255,.1);
+}
+.side-panel .side-kicker{font-size:8px;letter-spacing:.18em}
+.side-panel .utility-button,.side-panel .side-link{min-height:39px;font-size:9px}
+.side-panel .music-control{padding:10px}
+.home-main{max-width:1640px;padding:18px clamp(16px,2.4vw,38px) 68px}
+.home-hero{
+  min-height:min(710px,calc(100svh - 116px));
+  border-radius:24px;
+  border-color:color-mix(in srgb,var(--accent) 40%,rgba(255,255,255,.15));
+  box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 50px color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.home-hero:after{inset:10px;border-radius:17px;opacity:.6}
+.hero-topline{margin-bottom:clamp(24px,4vh,46px)}
+.hero-sigil{width:66px;height:66px;border-radius:18px;font-size:25px}
+.hero-kicker{font-size:9px}
+.home-hero h1{font-size:clamp(58px,7.8vw,112px);max-width:800px;line-height:.9}
+.hero-tagline{max-width:530px;font-size:clamp(13px,1.1vw,16px);line-height:1.8}
+.hero-actions{gap:10px}
+.primary-button,.secondary-button{min-height:44px;padding:11px 17px;border-radius:10px;font-size:10px;letter-spacing:.11em}
+.theme-picker{margin-top:22px;border-radius:10px}
+.content-block{margin-top:clamp(32px,4vw,52px)}
+.section-heading{gap:14px;align-items:end}
+.section-heading h2{font-size:clamp(23px,2.3vw,31px)}
+.eyebrow{font-size:8px;letter-spacing:.19em}
+.muted-label{font-size:8px}
+.travel-card,.panel-card,.note-card,.hunt-panel,.cps-panel,.settings-panel{
+  border-radius:17px;border-color:var(--av-border);
+  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 48%),var(--av-surface);
+  box-shadow:0 16px 44px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.09);
+}
+.travel-card{min-height:210px}
+.panel-card{padding:clamp(20px,2.3vw,30px)}
+.quest-list{border-radius:15px;background:rgba(9,12,19,.66)}
+.quest-row{border-radius:10px}
+.quest-row small{font-size:8px;letter-spacing:.07em;color:#8f9ab0}
+.achievement-tile,.profile-card,.guide-card,.feature-card,.step-card{
+  border-radius:15px;border-color:var(--av-border);
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)),rgba(10,13,21,.82);
+  box-shadow:0 12px 32px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);
+}
+.achievement-tile{min-height:138px;padding:18px}
+.profile-card{padding:19px}
+.profile-card p,.guide-card p,.feature-card p,.step-card p{color:#aeb8ca;line-height:1.75}
+.site-footer{font-size:8px;letter-spacing:.12em;color:#78849a}
+.page-container{max-width:1360px}
+.narrow-page{max-width:1080px}
+.page-intro{padding:18px 0 28px;margin-bottom:8px}
+.page-intro h1{font-size:clamp(46px,7vw,82px);letter-spacing:-.025em;line-height:.94}
+.page-intro p{max-width:680px;font-size:13px;line-height:1.85;color:var(--av-muted)}
+.worlds-experience .page-intro h1{font-size:clamp(48px,7vw,88px)}
+.world-feature{min-height:clamp(390px,43vw,540px);border-radius:23px}
+.world-feature-copy{padding:clamp(24px,4vw,52px)}
+.world-feature-copy h2{font-size:clamp(42px,6vw,74px)}
+.world-library{gap:10px}
+.world-choice{border-radius:13px;padding:9px;grid-template-columns:76px minmax(0,1fr) 18px}
+.world-choice-art{width:76px;height:64px;border-radius:9px}
+.world-choice-copy b{font-size:11px}
+.hunt-panel,.cps-panel,.settings-panel{padding:clamp(18px,3vw,30px)}
+.hunt-arena{min-height:300px;border-radius:15px}
+.leader-row,.cps-leader-row{border-radius:10px}
+.guide-grid,.feature-grid,.step-grid{gap:14px}
+.guide-card,.feature-card,.step-card{padding:20px}
+.minecraft-page{border-radius:22px;padding:clamp(18px,3vw,38px)}
+.minecraft-hero{border-radius:18px}
+.modal-card{border-radius:19px;border:1px solid rgba(255,255,255,.16);background:rgba(9,12,20,.96);box-shadow:0 30px 100px #000b}
+.portal-grid{gap:9px}
+.portal-grid button{padding:12px;border-radius:10px}
+button:disabled{cursor:not-allowed;opacity:.55;transform:none!important}
+::selection{background:color-mix(in srgb,var(--accent) 55%,#fff);color:#080910}
+@media(max-width:1180px){
+  .topbar{align-items:flex-start;flex-direction:column;gap:8px}
+  .topbar-brand{width:100%}
+  .floating-dock{width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .floating-dock::-webkit-scrollbar{display:none}
+  .home-layout{grid-template-columns:minmax(0,1fr)}
+  .side-panel{position:relative;top:auto;width:auto;height:auto;min-height:0;margin:10px 14px 0;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .side-panel .side-kicker,.side-panel hr{display:none}
+  .side-panel .music-control{display:flex;flex:1 1 180px;align-items:center}
+  .side-panel .music-control label{display:none}
+  .side-panel .utility-button,.side-panel .side-link{width:auto;flex:0 1 auto}
+  .home-main{padding-top:14px}
+}
+@media(max-width:760px){
+  .topbar{width:calc(100% - 18px);margin:9px auto 0;padding:9px;border-radius:15px}
+  .brand-word{font-size:16px}
+  .brand-status{display:none}
+  .floating-dock{gap:2px}
+  .floating-dock .nav-link{padding:0 10px;font-size:8px}
+  .side-panel{margin:8px 9px 0;padding:8px;border-radius:13px;gap:6px}
+  .side-panel .music-control{flex:1 1 100%}
+  .side-panel .utility-button,.side-panel .side-link{flex:1 1 42%;font-size:8px}
+  .home-main{padding:10px 9px 42px}
+  .home-hero{min-height:min(660px,calc(100svh - 155px));padding:24px 17px;border-radius:18px}
+  .home-hero h1{font-size:clamp(50px,13.5vw,76px)}
+  .hero-topline{align-items:flex-start;flex-direction:column;gap:8px}
+  .hero-actions{width:100%;align-items:stretch}
+  .hero-actions>*{flex:1 1 100%}
+  .content-block{margin-top:30px}
+  .section-heading{align-items:flex-start;flex-direction:column}
+  .two-columns,.profile-grid,.achievement-grid,.guide-grid,.feature-grid,.step-grid{grid-template-columns:1fr}
+  .page-container{width:calc(100% - 24px);padding:26px 0 48px}
+  .page-intro{padding:12px 0 22px}
+  .page-intro h1{font-size:clamp(40px,11vw,60px)}
+  .world-feature{min-height:450px;border-radius:17px}
+  .world-feature-copy{padding:20px}
+  .world-feature-copy h2{font-size:clamp(38px,11vw,58px)}
+  .world-library{grid-template-columns:1fr}
+  .world-choice{grid-template-columns:70px minmax(0,1fr) 18px}
+  .world-choice-art{width:70px;height:58px}
+  .world-library-heading{align-items:flex-start;flex-direction:column}
+  .hunt-arena{min-height:260px}
+  .site-footer{gap:8px;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce),html[data-reduced-motion="true"]{
+  .home-hero,.world-feature-art,.route-stage{animation:none!important}
+  .primary-button:hover,.secondary-button:hover,.profile-card:hover,.feature-card:hover,.guide-card:hover,.step-card:hover{transform:none!important}
+}
