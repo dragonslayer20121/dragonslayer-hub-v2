@@ -387,3 +387,13 @@ body:before{
  .world-library-heading{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.world-feature-art{animation:none}}
+
+
+/* Daily quest states: progress is earned through actual hub actions. */
+.quest-row{min-width:0}
+.quest-row>span:nth-child(2){flex:1;min-width:0}
+.quest-status{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border:1px solid rgba(255,255,255,.16);border-radius:50%;color:rgba(255,255,255,.56);font-size:13px}
+.quest-row.is-complete .quest-status{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--accent) 18%,transparent)}
+.quest-row.is-complete>span:nth-child(2){color:#fff}
+.quest-row small{white-space:nowrap}
+@media(max-width:560px){.quest-row{gap:9px}.quest-row small{font-size:8px;max-width:112px;text-align:right;white-space:normal}}
