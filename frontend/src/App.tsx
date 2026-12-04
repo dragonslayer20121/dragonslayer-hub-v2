@@ -18,7 +18,7 @@ function MusicControl() {
 }
 function Header({route,navigate,portal}:{route:Route;navigate:(r:Route)=>void;portal:()=>void}) {
  const links:[Route,string][]=[["home","MAIN HUB"],["worlds","WORLDS"],["hunt","SHADOW HUNT"],["cps","CPS TEST"],["minecraft","MINECRAFT"],["guide","HOW TO USE"],["settings","SETTINGS"]];
- return <header className="topbar"><div className="topbar-brand"><Brand onClick={portal}/><span className="brand-status"><i/> MULTIVERSE ONLINE</span></div><nav className="floating-dock" aria-label="Main navigation">{links.map(([r,t])=><button key={r} title={t} aria-label={t} className={route===r?"nav-link active":"nav-link"} onClick={()=>navigate(r)}><span className="dock-indicator"/><span>{t}</span></button>)}</nav><div className="topbar-tools"><MusicControl/></div></header>;
+ return <header className="topbar"><div className="topbar-brand"><Brand onClick={portal}/><span className="brand-status"><i/> MULTIVERSE ONLINE</span></div><nav className="floating-dock" aria-label="Main navigation">{links.map(([r,t])=><button key={r} title={t} aria-label={t} className={route===r?"nav-link active":"nav-link"} onClick={()=>navigate(r)}><span className="dock-indicator"/><span>{t}</span></button>)}</nav></header>;
 }
 function Footer(){const [now,setNow]=useState(new Date());useEffect(()=>{const id=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(id);},[]);return <footer className="site-footer"><span>CREATOR: AAYUSH</span><span>COLLABORATORS: CHATGPT · JINWOO</span><span>{now.toLocaleTimeString()}</span></footer>;}
 
