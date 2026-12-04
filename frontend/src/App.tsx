@@ -57,8 +57,10 @@ function HomePage({theme,setTheme,navigate,xp,portal,daily}:{theme:Theme;setThem
 
 function WorldsPage({setTheme,navigate}:{setTheme:(t:Theme)=>void;navigate:(r:Route)=>void}){
  const [selectedId,setSelectedId]=useState(themes[0].id);
+ const [query,setQuery]=useState("");
  const selected=themes.find(t=>t.id===selectedId)||themes[0];
  const selectedIndex=themes.findIndex(t=>t.id===selected.id);
+ const visibleThemes=themes.map((theme,index)=>({theme,index})).filter(({theme})=>(theme.title+" "+theme.kicker+" "+theme.description).toLowerCase().includes(query.trim().toLowerCase()));
  return <main id="main-content" className="page-container worlds-experience" style={{"--world-accent":selected.accent} as CSSProperties}>
   <div className="page-intro"><span className="eyebrow">THE MULTIVERSE GATE · {String(themes.length).padStart(2,"0")} REALMS</span><h1>FIND YOUR UNIVERSE.</h1><p>Every world has its own identity. Preview a realm, then make it your active home atmosphere.</p></div>
   <section className="world-feature" aria-live="polite">
@@ -66,8 +68,8 @@ function WorldsPage({setTheme,navigate}:{setTheme:(t:Theme)=>void;navigate:(r:Ro
    <div className="world-feature-shade"/>
    <div className="world-feature-copy"><span className="world-feature-index">REALM {String(selectedIndex+1).padStart(2,"0")} / {String(themes.length).padStart(2,"0")}</span><span className="eyebrow">{selected.kicker}</span><div className="world-feature-symbol">{selected.symbol}</div><h2>{selected.title}</h2><p>{selected.description}</p><div className="world-feature-actions"><button className="primary-button" onClick={()=>{setTheme(selected);navigate("home");}}>MAKE THIS MY WORLD ↗</button><span>ACCENT <i style={{background:selected.accent}}/></span></div></div>
   </section>
-  <div className="world-library-heading"><div><span className="eyebrow">THE COLLECTION</span><h2>EXPLORE ALL WORLDS</h2></div><span>{themes.length} WORLDS AVAILABLE</span></div>
-  <div className="world-library">{themes.map((t,i)=><button type="button" className={t.id===selected.id?"world-choice active":"world-choice"} key={t.id} style={{"--world-accent":t.accent} as CSSProperties} onClick={()=>setSelectedId(t.id)} aria-pressed={t.id===selected.id}>
+  <div className="world-library-heading"><div><span className="eyebrow">THE COLLECTION</span><h2>EXPLORE ALL WORLDS</h2></div><label className="world-search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search 19 realms..." aria-label="Search worlds"/><small>{visibleThemes.length} / {themes.length}</small></label></div>
+  <div className="world-library">{visibleThemes.map(({theme:t,index:i})=><button type="button" className={t.id===selected.id?"world-choice active":"world-choice"} key={t.id} style={{"--world-accent":t.accent} as CSSProperties} onClick={()=>setSelectedId(t.id)} aria-pressed={t.id===selected.id}>
    <span className="world-choice-art">{t.art&&<img src={t.art} alt="" loading="lazy" decoding="async" onError={e=>{e.currentTarget.style.display="none";}}/>}<span>{t.symbol}</span></span>
    <span className="world-choice-copy"><small>WORLD {String(i+1).padStart(2,"0")}</small><b>{t.title}</b><em>{t.kicker}</em></span><span className="world-choice-arrow">↗</span>
   </button>)}</div>
