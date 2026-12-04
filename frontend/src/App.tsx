@@ -53,7 +53,25 @@ function HomePage({theme,setTheme,navigate,xp,portal}:{theme:Theme;setTheme:(t:T
  </div>;
 }
 
-function WorldsPage({setTheme,navigate}:{setTheme:(t:Theme)=>void;navigate:(r:Route)=>void}){return <main id="main-content" className="page-container"><div className="page-intro"><span className="eyebrow">THE MULTIVERSE GATE</span><h1>CHOOSE YOUR WORLD</h1><p>Choose a universe. Each world brings its own colours, atmosphere, and effects to your hub.</p></div><div className="world-grid">{themes.map((t,i)=><article className="world-card" key={t.id} style={{"--world-accent":t.accent} as CSSProperties}>{t.art&&<img className="world-card-art" src={t.art} alt="" loading="lazy" decoding="async"/>}<div className="world-meta">WORLD {String(i+1).padStart(2,"0")} // {t.kicker}</div><h2>{t.title}</h2><p>{t.description}</p><button className="primary-button" onClick={()=>{setTheme(t);navigate("home");}}>SELECT WORLD ↗</button></article>)}</div><Footer/></main>;}
+function WorldsPage({setTheme,navigate}:{setTheme:(t:Theme)=>void;navigate:(r:Route)=>void}){
+ const [selectedId,setSelectedId]=useState(themes[0].id);
+ const selected=themes.find(t=>t.id===selectedId)||themes[0];
+ const selectedIndex=themes.findIndex(t=>t.id===selected.id);
+ return <main id="main-content" className="page-container worlds-experience" style={{"--world-accent":selected.accent} as CSSProperties}>
+  <div className="page-intro"><span className="eyebrow">THE MULTIVERSE GATE · {String(themes.length).padStart(2,"0")} REALMS</span><h1>FIND YOUR UNIVERSE.</h1><p>Every world has its own identity. Preview a realm, then make it your active home atmosphere.</p></div>
+  <section className="world-feature" aria-live="polite">
+   {selected.art&&<img className="world-feature-art" src={selected.art} alt="" fetchPriority="high"/>}
+   <div className="world-feature-shade"/>
+   <div className="world-feature-copy"><span className="world-feature-index">REALM {String(selectedIndex+1).padStart(2,"0")} / {String(themes.length).padStart(2,"0")}</span><span className="eyebrow">{selected.kicker}</span><div className="world-feature-symbol">{selected.symbol}</div><h2>{selected.title}</h2><p>{selected.description}</p><div className="world-feature-actions"><button className="primary-button" onClick={()=>{setTheme(selected);navigate("home");}}>MAKE THIS MY WORLD ↗</button><span>ACCENT <i style={{background:selected.accent}}/></span></div></div>
+  </section>
+  <div className="world-library-heading"><div><span className="eyebrow">THE COLLECTION</span><h2>EXPLORE ALL WORLDS</h2></div><span>{themes.length} WORLDS AVAILABLE</span></div>
+  <div className="world-library">{themes.map((t,i)=><button type="button" className={t.id===selected.id?"world-choice active":"world-choice"} key={t.id} style={{"--world-accent":t.accent} as CSSProperties} onClick={()=>setSelectedId(t.id)} aria-pressed={t.id===selected.id}>
+   <span className="world-choice-art">{t.art&&<img src={t.art} alt="" loading="lazy" decoding="async"/>}<span>{t.symbol}</span></span>
+   <span className="world-choice-copy"><small>WORLD {String(i+1).padStart(2,"0")}</small><b>{t.title}</b><em>{t.kicker}</em></span><span className="world-choice-arrow">↗</span>
+  </button>)}</div>
+  <Footer/>
+ </main>;
+}
 
 function HuntPage({addXP}:{addXP:(n:number)=>void}){
  const [name,setName]=useState("");const [running,setRunning]=useState(false);const [score,setScore]=useState(0);const [time,setTime]=useState(30);const [orb,setOrb]=useState(false);const [orbPosition,setOrbPosition]=useState({x:50,y:58});const [message,setMessage]=useState("Enter your hunter name and begin.");const [board,setBoard]=useState<HuntEntry[]>(()=>read(K.board,[]));const [globalBoard,setGlobalBoard]=useState(false);const timer=useRef<number|null>(null);const spawn=useRef<number|null>(null);
