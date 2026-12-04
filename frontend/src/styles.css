@@ -383,3 +383,133 @@ h2{font-weight:800;letter-spacing:.075em}
   .route-stage{animation:none!important}
   .primary-button,.secondary-button,.utility-button,.nav-link,.profile-card,.feature-card,.guide-card,.step-card{transition:none!important}
 }
+
+
+/* ASTRAVOID // high-contrast visual overhaul */
+:root{
+  --void-bg:#05060a;
+  --hud-teal:#72f7e8;
+  --hud-violet:#a78bfa;
+}
+body{
+  background-color:#05060a;
+  background-image:
+    linear-gradient(#ffffff06 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff06 1px,transparent 1px),
+    radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 52%),
+    radial-gradient(ellipse at 100% 70%,#4931a522,transparent 36%),
+    linear-gradient(180deg,#07080d 0%,#05060a 65%,#08060d 100%);
+  background-size:48px 48px,48px 48px,auto,auto,auto;
+  background-attachment:fixed;
+}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  min-height:76px;padding:14px clamp(16px,3vw,42px);
+  background:#07080deF;
+  border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,#ffffff20);
+  backdrop-filter:blur(22px);
+}
+.brand-word{font-size:22px;letter-spacing:.16em}
+.topbar>nav{gap:6px}
+.nav-link{
+  padding:11px 13px;border:1px solid transparent;border-radius:5px;
+  color:#a9a8b8;background:transparent;font-size:12px;
+}
+.nav-link:hover{color:#fff;background:#ffffff0a;border-color:#ffffff16}
+.nav-link.active{
+  color:#fff;background:color-mix(in srgb,var(--accent) 16%,#0b0d14);
+  border-color:color-mix(in srgb,var(--accent) 60%,transparent);
+  box-shadow:inset 0 0 22px color-mix(in srgb,var(--accent) 12%,transparent),0 0 22px color-mix(in srgb,var(--accent) 12%,transparent);
+}
+.home-layout{grid-template-columns:245px minmax(0,1fr);gap:0}
+.side-panel{
+  position:sticky;top:76px;height:calc(100vh - 76px);
+  padding:24px 16px;background:#080910eF;
+  border-right:1px solid #ffffff17;
+}
+.side-panel .side-kicker{color:var(--hud-teal);font-size:10px;letter-spacing:.2em}
+.side-link,.utility-button{
+  width:100%;justify-content:flex-start;padding:12px 13px;
+  border:1px solid #ffffff12;border-radius:5px;background:#ffffff05;
+  color:#d5d3e1;font-size:12px;letter-spacing:.08em;
+}
+.side-link:hover,.utility-button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#080910)}
+.home-main{width:100%;max-width:1500px;margin:0 auto;padding:34px clamp(18px,4vw,64px) 70px}
+.home-hero{
+  min-height:min(690px,calc(100vh - 145px));
+  padding:clamp(34px,6vw,88px);
+  border:1px solid color-mix(in srgb,var(--accent) 55%,#ffffff1f);
+  border-radius:10px;
+  background-position:center,right 7% center,center;
+  background-size:cover,auto 120%,cover;
+  box-shadow:0 30px 100px #000b,0 0 65px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+.home-hero:before{
+  background:
+    linear-gradient(90deg,#05060afc 0%,#05060aeF 35%,#05060a88 67%,#05060a2b 100%),
+    linear-gradient(0deg,#05060af2,transparent 55%);
+}
+.hero-topline{margin-bottom:clamp(34px,7vh,76px)}
+.hero-sigil{width:76px;height:76px;border-radius:8px}
+.home-hero h1{
+  max-width:850px;font-size:clamp(66px,10vw,138px);
+  line-height:.82;letter-spacing:.015em;
+}
+.hero-tagline{max-width:560px;font-size:clamp(14px,1.3vw,18px)}
+.hero-actions{gap:12px;margin-top:8px}
+.primary-button,.secondary-button{
+  min-height:48px;padding:13px 20px;border-radius:5px;
+  font-size:12px;letter-spacing:.14em;
+}
+.primary-button{
+  color:#05060a;background:var(--accent);
+  border:1px solid var(--accent);
+  box-shadow:0 0 28px color-mix(in srgb,var(--accent) 35%,transparent);
+}
+.primary-button:hover{filter:brightness(1.12);box-shadow:0 0 38px color-mix(in srgb,var(--accent) 48%,transparent)}
+.secondary-button{border:1px solid #ffffff35;background:#0b0c13;color:#f1eff8}
+.content-block{margin-top:clamp(38px,5vw,70px)}
+.section-heading{margin-bottom:18px}
+.section-heading h2{font-size:clamp(28px,3.4vw,42px)}
+.travel-card,.panel-card,.note-card,.hunt-panel,.cps-panel,.settings-panel{
+  border-radius:8px;background-color:#0b0d14;
+  border:1px solid #ffffff20;
+  box-shadow:0 18px 55px #0008,inset 0 1px #ffffff10;
+}
+.travel-card{min-height:270px;padding:clamp(22px,4vw,42px)}
+.two-columns{gap:18px}
+.panel-card{padding:clamp(20px,3vw,32px)}
+.profile-card,.quest-row,.achievement-tile,.feature-card,.guide-card,.step-card{
+  border-radius:7px;background:#0b0d14;border:1px solid #ffffff1c;
+  box-shadow:0 12px 34px #0006;
+}
+.profile-card{padding:20px}
+.profile-card:hover,.achievement-tile:hover{border-color:var(--accent);box-shadow:0 16px 40px #0009,0 0 22px color-mix(in srgb,var(--accent) 12%,transparent)}
+.page-container{max-width:1320px;padding:48px clamp(16px,4vw,52px) 70px}
+.page-intro{margin-bottom:34px;padding:34px 0 28px}
+.page-intro h1{font-size:clamp(48px,8vw,94px);letter-spacing:.015em}
+.world-grid{gap:18px}
+.world-card{min-height:360px;border-radius:8px;padding:26px}
+.world-card-art{opacity:.58}
+.world-card:after{background:linear-gradient(90deg,#05060af5 0%,#05060ac9 52%,#05060a45 100%),linear-gradient(0deg,#05060af5,transparent 82%)}
+.world-card h2{font-size:clamp(34px,4vw,52px)}
+.world-card:hover{transform:translateY(-7px) scale(1.008)}
+.site-footer{margin-top:55px;padding:20px 0}
+@media(max-width:1100px){
+  .home-layout{grid-template-columns:1fr}
+  .side-panel{position:relative;top:auto;height:auto;max-height:none;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid #ffffff20}
+}
+@media(max-width:900px){
+  .topbar{position:relative}
+  .home-main{padding:20px 16px 48px}
+  .home-hero{min-height:540px}
+}
+@media(max-width:640px){
+  .brand-word{font-size:17px}
+  .topbar>nav{overflow-x:auto;flex-wrap:nowrap}
+  .nav-link{white-space:nowrap;padding:10px}
+  .home-hero{min-height:500px;padding:25px 18px;background-size:cover,auto 92%,cover}
+  .home-hero h1{font-size:clamp(54px,15vw,78px)}
+  .page-container{padding-top:28px}
+  .world-card{min-height:300px}
+}
