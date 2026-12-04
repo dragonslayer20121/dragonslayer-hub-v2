@@ -17,7 +17,7 @@ function Brand({onClick}:{onClick:()=>void}) { return <button className="brand" 
 
 function MusicControl() {
   const music = useAmbientMusic();
-  return <div className="music-control"><button className="utility-button" onClick={music.toggle}>{music.enabled?"♫ MUSIC: ON":"♫ MUSIC: OFF"}</button><label>VOL <input type="range" min="0" max="100" value={music.volume} onChange={e=>music.setVolume(Number(e.target.value))}/></label>{music.missing&&<small className="music-missing">TRACK FILE MISSING</small>}</div>;
+  return <div className="music-control"><button className="utility-button" disabled aria-disabled="true" title="Background music will return in a future update">♫ MUSIC UNAVAILABLE</button><small className="music-missing">AUDIO DISABLED FOR NOW</small></div>;
 }
 function Header({route,navigate,portal}:{route:Route;navigate:(r:Route)=>void;portal:()=>void}) {
  const links:[Route,string][]=[["home","MAIN HUB"],["worlds","WORLDS"],["hunt","SHADOW HUNT"],["cps","CPS TEST"],["minecraft","MINECRAFT"],["guide","HOW TO USE"],["settings","SETTINGS"]];
