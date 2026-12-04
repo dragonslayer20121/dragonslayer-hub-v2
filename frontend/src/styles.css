@@ -157,3 +157,139 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .travel-art{width:58%;opacity:.28}
 }
 @media(prefers-reduced-motion:reduce),html[data-reduced-motion="true"]{.world-card,.world-card-art{transition:none!important}.world-card:hover{transform:none}}
+
+
+/* ASTRAVOID // Ghost-in-the-Code inspired global atmosphere */
+:root{
+  --void-bg:#07070b;
+  --hud-teal:#69e7dc;
+  --hud-violet:#a78bfa;
+  --hud-line:color-mix(in srgb,var(--accent) 35%,#ffffff16);
+}
+html,body,#root{min-height:100%;background:var(--void-bg)}
+body{
+  background:
+    radial-gradient(ellipse at 14% 12%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 38%),
+    radial-gradient(ellipse at 88% 36%,#43318b22,transparent 34%),
+    linear-gradient(145deg,#07070b 0%,#0b080e 48%,#07070b 100%);
+  background-attachment:fixed;
+}
+.app-shell{
+  isolation:isolate;
+  background:transparent;
+}
+.app-shell:before{
+  content:"";
+  position:fixed;
+  inset:-18%;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 28%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 32%),
+    radial-gradient(ellipse at 82% 62%,#6550a51c,transparent 34%),
+    radial-gradient(ellipse at 52% 100%,#1b8c8720,transparent 38%);
+  filter:blur(28px);
+  animation:void-drift 24s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.app-shell:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:30;
+  pointer-events:none;
+  opacity:.13;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 3px,#ffffff0b 4px,transparent 5px),
+    radial-gradient(ellipse at center,transparent 48%,#0008 100%);
+  mix-blend-mode:screen;
+}
+@keyframes void-drift{
+  0%{transform:translate3d(-1.5%,0,0) scale(1)}
+  100%{transform:translate3d(1.5%,-1%,0) scale(1.045)}
+}
+.topbar{
+  background:color-mix(in srgb,#08080d 82%,transparent);
+  border-bottom-color:var(--hud-line);
+  box-shadow:0 8px 30px #0003;
+}
+.home-layout{background:transparent}
+.side-panel{
+  background:color-mix(in srgb,#09090f 88%,transparent);
+  border-right-color:var(--hud-line);
+  backdrop-filter:blur(16px);
+}
+.home-main,.page-container{position:relative;z-index:1}
+.page-container{
+  background:transparent;
+}
+.page-intro{
+  position:relative;
+  padding-top:clamp(24px,4vw,46px);
+}
+.page-intro:before{
+  content:"";
+  position:absolute;
+  left:0;top:0;
+  width:min(190px,40vw);height:1px;
+  background:linear-gradient(90deg,var(--accent),var(--hud-teal),transparent);
+  box-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent);
+}
+.home-hero,.travel-card,.panel-card,.note-card,.world-card,.hunt-panel,.cps-panel,.settings-panel,.guide-card,.feature-card,.step-card,.profile-card,.quest-row,.achievement-tile{
+  backdrop-filter:blur(12px);
+}
+.home-hero{
+  border-color:color-mix(in srgb,var(--accent) 46%,#ffffff20);
+  box-shadow:0 24px 80px #0008,0 0 45px color-mix(in srgb,var(--accent) 9%,transparent),inset 0 1px #ffffff13;
+}
+.home-hero:after,.travel-card:after,.panel-card:after,.note-card:after,.hunt-panel:after,.cps-panel:after,.settings-panel:after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  pointer-events:none;
+  border:1px solid #ffffff0a;
+  clip-path:polygon(0 0,26px 0,26px 1px,1px 1px,1px 26px,0 26px,0 0,100% 0,100% 26px,calc(100% - 1px) 26px,calc(100% - 1px) 1px,calc(100% - 26px) 1px,calc(100% - 26px) 0,100% 0,100% 100%,calc(100% - 26px) 100%,calc(100% - 26px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 26px),100% calc(100% - 26px),100% 100%,0 100%);
+}
+.hero-topline,.hero-sigil,.hero-kicker,.home-hero h1,.hero-tagline,.hero-actions,.theme-picker{position:relative;z-index:1}
+.eyebrow{color:color-mix(in srgb,var(--accent) 66%,var(--hud-teal))}
+.online-pill{color:#a8d8c8}
+.online-pill i{box-shadow:0 0 12px #67d99b,0 0 24px #67d99b55}
+.world-card,.profile-card,.feature-card,.guide-card,.step-card,.panel-card,.note-card,.travel-card,.hunt-panel,.cps-panel,.settings-panel{
+  border-color:color-mix(in srgb,var(--accent) 28%,#ffffff19);
+  box-shadow:0 14px 44px #0005,inset 0 1px #ffffff0b;
+}
+.world-card:before,.profile-card:before,.feature-card:before,.guide-card:before,.step-card:before{
+  content:"";
+  position:absolute;
+  top:0;left:18px;right:18px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--hud-teal),color-mix(in srgb,var(--accent) 65%,transparent),transparent);
+  opacity:.45;
+}
+.nav-link.active{box-shadow:inset 0 -2px var(--accent),0 0 18px color-mix(in srgb,var(--accent) 10%,transparent)}
+.primary-button{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 17%,transparent),inset 0 1px #ffffff20}
+.utility-button,.secondary-button{background:color-mix(in srgb,#17131d 82%,transparent)}
+.site-footer{
+  position:relative;
+  margin-top:34px;
+  padding-top:16px;
+  border-top:1px solid #ffffff13;
+  color:#8d8293;
+  font:9px "DM Mono",monospace;
+  letter-spacing:.09em;
+}
+.site-footer:before{
+  content:"ASTRAVOID // SYSTEM ONLINE";
+  position:absolute;
+  top:-7px;left:0;
+  padding-right:10px;
+  background:#08080d;
+  color:var(--hud-teal);
+  font:8px "DM Mono",monospace;
+  letter-spacing:.16em;
+}
+@media(max-width:900px){
+  .side-panel{background:color-mix(in srgb,#09090f 88%,transparent);backdrop-filter:blur(14px)}
+}
+@media(prefers-reduced-motion:reduce),html[data-reduced-motion="true"]{
+  .app-shell:before{animation:none!important}
+}
