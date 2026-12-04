@@ -105,7 +105,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .topbar{padding:9px 12px}
  .brand{font-size:12px}
  .topbar>.music-control{max-width:58%;justify-content:flex-end}
- .topbar>.music-control .music-control label{display:none}
+ .topbar>.music-control label{display:none}
  .nav-link{padding:9px 10px;font-size:9px}
  .side-panel{gap:7px;padding:9px 10px}
  .side-panel .music-control{flex:1 1 100%;justify-content:space-between}
