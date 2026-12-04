@@ -271,3 +271,74 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .primary-button:hover,.secondary-button:hover,.profile-card:hover,.feature-card:hover,.guide-card:hover,.step-card:hover,.world-choice:hover,.achievement-tile:hover{transform:none!important}
  *,*::before,*:after{scroll-behavior:auto!important}
 }
+
+/* REALM-SPECIFIC ATMOSPHERES */
+.home-main[data-world] .home-hero{
+ background-image:
+  linear-gradient(90deg,rgba(3,5,10,.96) 0%,rgba(3,5,10,.82) 37%,rgba(3,5,10,.22) 100%),
+  linear-gradient(0deg,rgba(3,5,10,.91),transparent 68%),
+  var(--hero-art),
+  radial-gradient(ellipse at 76% 32%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 52%);
+ background-position:center,center,center,right center;
+ background-size:cover,cover,cover,cover;
+ background-repeat:no-repeat;
+}
+.home-hero:before{z-index:0;opacity:1;pointer-events:none;background:radial-gradient(ellipse at 78% 42%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 44%),linear-gradient(115deg,rgba(255,255,255,.035),transparent 42%,rgba(255,255,255,.018))}
+.home-hero>*{position:relative;z-index:1}
+.home-hero:after{z-index:1;pointer-events:none}
+.hero-realm-signature{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:19px;color:#c9d3e4;font:8px "DM Mono",monospace;letter-spacing:.15em}
+.hero-realm-signature span:first-child{color:color-mix(in srgb,var(--accent) 76%,white)}
+.hero-realm-signature i{width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.home-hero--tensura{background-color:#061a20}
+.home-hero--shadow{background-color:#16070d}
+.home-hero--itachi{background-color:#12070d}
+.home-hero--bleach{background-color:#071321}
+.home-hero--spider-verse{background-color:#16091c}
+.home-hero--minecraft{background-color:#09180d}
+.home-hero--kantara{background-color:#171006}
+.home-hero--berserk-guts{background-color:#16080c}
+.home-main[data-world="tensura"] .home-hero:before{
+ background:radial-gradient(ellipse at 78% 36%,rgba(65,236,211,.28),transparent 38%),radial-gradient(circle at 66% 72%,rgba(74,165,255,.15),transparent 32%),linear-gradient(90deg,rgba(3,12,17,.96),rgba(3,12,17,.68) 48%,rgba(3,12,17,.2));
+}
+.home-main[data-world="tensura"] .hero-sigil{border-radius:50%;background:radial-gradient(circle,rgba(110,255,231,.28),rgba(18,94,99,.2) 62%,rgba(5,20,25,.7));box-shadow:0 0 0 8px rgba(88,229,208,.06),0 0 46px rgba(88,229,208,.4),inset 0 0 24px rgba(130,255,235,.18)}
+.home-main[data-world="tensura"] .home-hero{border-color:rgba(88,229,208,.55);box-shadow:0 34px 110px #0009,0 0 75px rgba(65,226,207,.18),inset 0 1px rgba(255,255,255,.2)}
+.home-main[data-world="shadow"] .home-hero:before{background:radial-gradient(ellipse at 78% 44%,rgba(239,23,56,.27),transparent 38%),linear-gradient(90deg,rgba(8,3,8,.98),rgba(9,3,9,.76) 46%,rgba(9,3,9,.2))}
+.home-main[data-world="shadow"] .hero-sigil{border-radius:12px;transform:rotate(45deg);background:linear-gradient(145deg,rgba(239,23,56,.28),rgba(10,3,9,.8));box-shadow:0 0 0 8px rgba(239,23,56,.06),0 0 48px rgba(239,23,56,.4)}
+.home-main[data-world="shadow"] .hero-sigil:hover{transform:rotate(40deg) translateY(-5px) scale(1.04)}
+.home-main[data-world="itachi"] .home-hero:before{background:radial-gradient(circle at 78% 38%,rgba(208,23,54,.25),transparent 31%),repeating-radial-gradient(circle at 78% 38%,transparent 0 38px,rgba(208,23,54,.07) 39px 40px,transparent 41px 76px),linear-gradient(90deg,rgba(8,3,8,.98),rgba(8,3,8,.72) 48%,rgba(8,3,8,.2))}
+.home-main[data-world="itachi"] .hero-sigil{border-radius:50%;background:radial-gradient(circle,rgba(207,25,55,.3),rgba(20,4,10,.9));box-shadow:0 0 0 6px rgba(207,25,55,.08),0 0 42px rgba(207,25,55,.42)}
+.home-main[data-world="naruto"] .home-hero:before{background:radial-gradient(ellipse at 78% 35%,rgba(255,120,23,.26),transparent 38%),repeating-linear-gradient(130deg,transparent 0 35px,rgba(255,150,60,.035) 36px 37px),linear-gradient(90deg,rgba(15,6,3,.96),rgba(15,6,3,.65) 48%,rgba(15,6,3,.2))}
+.home-main[data-world="black-clover"] .home-hero:before{background:radial-gradient(ellipse at 77% 40%,rgba(240,24,54,.22),transparent 35%),linear-gradient(135deg,transparent 48%,rgba(255,255,255,.045) 49%,transparent 50%),linear-gradient(90deg,rgba(12,3,8,.97),rgba(12,3,8,.68) 50%,rgba(12,3,8,.2))}
+.home-main[data-world="bleach"] .home-hero:before{background:radial-gradient(ellipse at 78% 35%,rgba(101,200,255,.25),transparent 36%),linear-gradient(90deg,rgba(3,8,17,.97),rgba(3,8,17,.68) 48%,rgba(3,8,17,.18))}
+.home-main[data-world="spider-verse"] .home-hero:before{background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(232,77,203,.035) 6px 7px),radial-gradient(ellipse at 80% 35%,rgba(232,77,203,.27),transparent 38%),linear-gradient(90deg,rgba(9,3,17,.97),rgba(9,3,17,.66) 48%,rgba(9,3,17,.2))}
+.home-main[data-world="spider-brand-new-day"] .home-hero:before{background:linear-gradient(135deg,transparent 48%,rgba(229,44,67,.09) 49%,transparent 50%),radial-gradient(ellipse at 80% 35%,rgba(40,117,255,.2),transparent 38%),linear-gradient(90deg,rgba(4,7,16,.97),rgba(4,7,16,.67) 48%,rgba(4,7,16,.2))}
+.home-main[data-world="hunter-x-hunter"] .home-hero:before{background:radial-gradient(ellipse at 78% 35%,rgba(114,223,155,.22),transparent 36%),linear-gradient(90deg,rgba(3,13,9,.97),rgba(3,13,9,.67) 48%,rgba(3,13,9,.2))}
+.home-main[data-world="kgf-rocky"] .home-hero:before{background:radial-gradient(ellipse at 80% 40%,rgba(217,164,91,.28),transparent 36%),repeating-linear-gradient(90deg,transparent 0 68px,rgba(217,164,91,.035) 69px 70px),linear-gradient(90deg,rgba(12,8,3,.98),rgba(12,8,3,.7) 48%,rgba(12,8,3,.2))}
+.home-main[data-world="pushpa"] .home-hero:before{background:radial-gradient(ellipse at 78% 40%,rgba(217,120,60,.25),transparent 36%),repeating-linear-gradient(120deg,transparent 0 28px,rgba(217,120,60,.04) 29px 30px),linear-gradient(90deg,rgba(14,7,3,.97),rgba(14,7,3,.7) 48%,rgba(14,7,3,.2))}
+.home-main[data-world="kantara"] .home-hero:before{background:radial-gradient(ellipse at 78% 38%,rgba(217,168,79,.27),transparent 34%),repeating-radial-gradient(circle at 78% 38%,transparent 0 48px,rgba(217,168,79,.045) 49px 50px,transparent 51px 92px),linear-gradient(90deg,rgba(12,8,3,.97),rgba(12,8,3,.67) 48%,rgba(12,8,3,.2))}
+.home-main[data-world="berserk-guts"] .home-hero:before{background:radial-gradient(ellipse at 80% 35%,rgba(169,45,61,.26),transparent 36%),repeating-linear-gradient(165deg,transparent 0 42px,rgba(255,255,255,.025) 43px 44px),linear-gradient(90deg,rgba(8,3,5,.98),rgba(8,3,5,.74) 48%,rgba(8,3,5,.2))}
+.home-main[data-world="minecraft"] .home-hero:before{background:linear-gradient(rgba(115,212,119,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(115,212,119,.045) 1px,transparent 1px),radial-gradient(ellipse at 80% 35%,rgba(115,212,119,.2),transparent 36%),linear-gradient(90deg,rgba(3,10,5,.97),rgba(3,10,5,.68) 48%,rgba(3,10,5,.2));background-size:28px 28px,28px 28px,auto,auto}
+.home-main[data-world="avengers"] .home-hero:before{background:radial-gradient(ellipse at 78% 36%,rgba(101,169,255,.25),transparent 36%),radial-gradient(circle at 82% 32%,rgba(255,255,255,.1) 1px,transparent 2px),linear-gradient(90deg,rgba(3,7,15,.97),rgba(3,7,15,.68) 48%,rgba(3,7,15,.2))}
+.home-main[data-world="jailer-2"] .home-hero:before{background:radial-gradient(ellipse at 78% 35%,rgba(214,168,79,.24),transparent 36%),linear-gradient(90deg,rgba(12,7,3,.97),rgba(12,7,3,.68) 48%,rgba(12,7,3,.2))}
+.home-main[data-world="thalapathy-vijay"] .home-hero:before{background:radial-gradient(ellipse at 78% 35%,rgba(231,196,106,.24),transparent 36%),linear-gradient(90deg,rgba(12,8,3,.97),rgba(12,8,3,.68) 48%,rgba(12,8,3,.2))}
+.home-main[data-world="boruto-roast"] .home-hero:before{background:repeating-linear-gradient(90deg,transparent 0 36px,rgba(183,161,255,.05) 37px 38px),radial-gradient(ellipse at 78% 35%,rgba(183,161,255,.22),transparent 36%),linear-gradient(90deg,rgba(8,5,17,.97),rgba(8,5,17,.68) 48%,rgba(8,5,17,.2))}
+.home-main[data-world="life-cycle"] .home-hero:before{background:repeating-linear-gradient(0deg,transparent 0 54px,rgba(184,165,201,.05) 55px 56px),linear-gradient(90deg,rgba(9,7,12,.97),rgba(9,7,12,.68) 48%,rgba(9,7,12,.2))}
+.world-feature-signature{display:grid;grid-template-columns:1fr auto;gap:7px 16px;max-width:560px;margin-top:20px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--world-accent) 44%,rgba(255,255,255,.15));border-radius:12px;background:linear-gradient(110deg,color-mix(in srgb,var(--world-accent) 12%,rgba(5,8,15,.88)),rgba(5,8,15,.7));box-shadow:0 12px 35px #0005,inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(12px)}
+.world-feature-signature span{font:8px "DM Mono",monospace;letter-spacing:.16em;color:color-mix(in srgb,var(--world-accent) 76%,white)}
+.world-feature-signature b{font:8px "DM Mono",monospace;letter-spacing:.12em;color:#e6edf8;text-align:right}
+.world-feature-signature small{grid-column:1/-1;color:#aebbd0;font-size:9px;letter-spacing:.06em}
+.world-feature{isolation:isolate}
+.world-feature:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.75;background:radial-gradient(ellipse at 82% 28%,color-mix(in srgb,var(--world-accent) 18%,transparent),transparent 42%),linear-gradient(120deg,transparent 42%,rgba(255,255,255,.035) 50%,transparent 58%)}
+.world-feature-copy{z-index:3}
+.world-feature-art{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:center 28%;opacity:.65;mix-blend-mode:screen}
+.world-feature-shade{position:absolute;inset:0;z-index:0;pointer-events:none}
+.world-feature-signature{position:relative;z-index:3}
+.world-feature--tensura:after{background:radial-gradient(circle at 82% 34%,rgba(88,229,208,.24),transparent 32%),radial-gradient(circle at 72% 70%,rgba(75,160,255,.14),transparent 36%),repeating-radial-gradient(circle at 82% 34%,transparent 0 34px,rgba(88,229,208,.045) 35px 36px,transparent 37px 70px)}
+.world-feature--shadow:after{background:radial-gradient(ellipse at 83% 38%,rgba(239,23,56,.24),transparent 34%),repeating-linear-gradient(135deg,transparent 0 42px,rgba(239,23,56,.04) 43px 44px)}
+.world-feature--itachi:after{background:radial-gradient(circle at 82% 34%,rgba(213,31,59,.25),transparent 30%),repeating-radial-gradient(circle at 82% 34%,transparent 0 30px,rgba(213,31,59,.08) 31px 32px,transparent 33px 64px)}
+.world-feature--minecraft:after{background:linear-gradient(rgba(115,212,119,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(115,212,119,.055) 1px,transparent 1px);background-size:24px 24px}
+.world-feature--spider-verse:after{background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(232,77,203,.06) 6px 7px),linear-gradient(130deg,transparent 48%,rgba(232,77,203,.08) 49%,transparent 50%)}
+.world-feature--bleach:after{background:radial-gradient(ellipse at 80% 36%,rgba(101,200,255,.22),transparent 36%),linear-gradient(135deg,transparent 48%,rgba(101,200,255,.08) 49%,transparent 50%)}
+.world-feature--kantara:after{background:repeating-radial-gradient(circle at 82% 38%,transparent 0 36px,rgba(217,168,79,.08) 37px 38px,transparent 39px 74px)}
+.world-feature--berserk-guts:after{background:repeating-linear-gradient(165deg,transparent 0 38px,rgba(169,45,61,.07) 39px 40px)}
+@media(max-width:760px){.hero-realm-signature{gap:7px;font-size:7px}.world-feature-signature{grid-template-columns:1fr;gap:6px}.world-feature-signature b{text-align:left}.world-feature-signature small{font-size:8px}}
